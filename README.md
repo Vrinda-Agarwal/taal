@@ -11,10 +11,13 @@ You check in with how you feel (a 0–10 slider plus a mood), and Taal picks a s
 > **This is not therapy or medical advice.** It is an untested design prototype with a small *draft* routine library that has not been reviewed by a dance teacher or clinician. A crisis sheet (India helplines: Tele-MANAS 14416, emergency 112) is reachable from every screen.
 
 <p>
-  <img src="docs/screenshots/s1-checkin.png" width="220" alt="Check-in screen">
-  <img src="docs/screenshots/s3-session.png" width="220" alt="Voice-guided session">
-  <img src="docs/screenshots/s4-progress.png" width="220" alt="Progress view">
+  <img src="docs/screenshots/welcome.jpg" width="190" alt="Welcome screen">
+  <img src="docs/screenshots/checkin.jpg" width="190" alt="Mood check-in">
+  <img src="docs/screenshots/session.jpg" width="190" alt="Voice-guided session">
+  <img src="docs/screenshots/progress.jpg" width="190" alt="Progress view">
 </p>
+
+<sub>Mobile screenshots of the live app. The progress screen shows sample data.</sub>
 
 ## Features
 
