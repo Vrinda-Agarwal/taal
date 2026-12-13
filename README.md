@@ -1,3 +1,5 @@
+![Taal: move with your mood](docs/banner.jpg)
+
 # Taal
 
 **A voice-guided movement-and-mood prototype inspired by Indian dance.**
