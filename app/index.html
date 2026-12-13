@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-mood="dusk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taal</title>
+<meta name="description" content="A voice-guided movement-and-mood app inspired by Indian dance. Not therapy. Data stays on your device.">
+<meta name="theme-color" content="#0a0820">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Ccircle r='15' fill='%23160f33'/%3E%3Cpath d='M0-11C5-6 5-2 0 2C-5-2-5-6 0-11ZM0 11C-5 6-5 2 0-2C5 2 5 6 0 11ZM-11 0C-6-5-2-5 2 0C-2 5-6 5-11 0ZM11 0C6 5 2 5-2 0C2-5 6-5 11 0Z' fill='none' stroke='%23f3cd8b' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Italiana-Regular.ttf?v=2" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="scene" aria-hidden="true">
+  <canvas class="scene__sky" id="sky"></canvas>
+  <canvas class="scene__motes" id="motes"></canvas>
+  <div class="scene__veil"></div>
+</div>
+
+<header class="top">
+  <div class="top__id">
+  <button class="brand" id="brand" type="button">
+    <svg class="brand__mark" viewBox="-16 -16 32 32" aria-hidden="true" focusable="false"><path d="M0-12C5.5-7 5.5-2 0 2.5C-5.5-2-5.5-7 0-12ZM0 12C-5.5 7-5.5 2 0-2.5C5.5 2 5.5 7 0 12ZM-12 0C-7-5.5-2-5.5 2.5 0C-2 5.5-7 5.5-12 0ZM12 0C7 5.5 2 5.5-2.5 0C2-5.5 7-5.5 12 0Z"/><circle cx="8.6" cy="-8.6" r="1.4"/><circle cx="-8.6" cy="-8.6" r="1.4"/><circle cx="8.6" cy="8.6" r="1.4"/><circle cx="-8.6" cy="8.6" r="1.4"/></svg>
+    <span id="brandName"></span>
+  </button>
+  <span class="tag">Beta</span>
+  </div>
+  <div class="top__actions">
+    <button class="iconbtn" id="soundBtn" type="button" aria-pressed="false" aria-label="Ambient sound" title="Ambient sound: off">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5v5h3.5L12.5 19V5L7.500 9.500Z"/><path class="snd-on" d="M16 8.5a5 5 0 0 1 0 7M18.8 6a8.5 8.5 0 0 1 0 12"/><path class="snd-off" d="M16.5 9.5l5 5M21.500 9.500l-5 5"/></svg>
+    </button>
+    <button class="helpbtn" id="helpBtn" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.8 5.8l3.7 3.7M14.5 14.5l3.7 3.7M18.2 5.8l-3.7 3.7M9.5 14.5l-3.7 3.7"/></svg>
+      <span>Crisis help</span>
+    </button>
+  </div>
+</header>
+
+<nav class="dock" id="dock" aria-label="Main" hidden>
+  <button type="button" data-nav="today">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 17h18M6.500 17a5.500 5.500 0 0 1 11 0M12 6v2.500M4.800 10.300l1.800 1.300M19.2 10.3l-1.800 1.300M8 20.500h8"/></svg>
+    <span>Today</span>
+  </button>
+  <button type="button" data-nav="checkin">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c3 3 3 6 0 9-3-3-3-6 0-9ZM12 21c-3-3-3-6 0-9 3 3 3 6 0 9ZM3 12c3-3 6-3 9 0-3 3-6 3-9 0ZM21 12c-3 3-6 3-9 0 3-3 6-3 9 0Z"/></svg>
+    <span>Check in</span>
+  </button>
+  <button type="button" data-nav="progress">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.500 18.500C7 18 8 9.500 11.500 9.500S15 14 17 13s2.500-5 3.500-7"/><circle cx="3.500" cy="18.500" r="1.600"/><circle cx="11.500" cy="9.500" r="1.600"/><circle cx="20.500" cy="6" r="1.600"/></svg>
+    <span>Progress</span>
+  </button>
+</nav>
+
+<main id="main" tabindex="-1">
+  <noscript><div class="screen"><h1>JavaScript is needed</h1><p class="panel">This app runs entirely in your browser and needs JavaScript switched on. This is not therapy. If you are in crisis, please contact local emergency services or a crisis line.</p></div></noscript>
+</main>
+
+<footer class="foot">
+  <p><strong>This is not therapy.</strong> If you are in crisis, please contact local emergency services or a crisis line. <button type="button" class="link" id="crisisLink">Crisis resources</button></p>
+  <p class="small">Early version with a small routine library. Data stays on this device; no accounts, no tracking, no external requests.</p>
+  <p><button type="button" class="chipbtn" id="motionBtn" aria-pressed="false">Pause background motion</button></p>
+</footer>
+
+<p class="sr-only" id="announce" role="status"></p>
+
+<dialog class="sheet" id="crisisDlg" aria-labelledby="crisisTitle">
+  <div class="sheet__body">
+    <h2 class="sheet__title" id="crisisTitle" tabindex="-1">Crisis resources</h2>
+    <p class="sheet__paused" id="crisisPaused" hidden>Your session is paused. Press Resume when you are ready, or end it.</p>
+    <div class="panel panel--notice">
+      <p><strong>This is not therapy.</strong> This app cannot help in an emergency.</p>
+      <p>If you may harm yourself or are in immediate danger, contact your local emergency services now, or reach out to someone you trust to stay with you.</p>
+    </div>
+    <div class="panel">
+      <h3>Helplines</h3>
+      <p id="helpline"></p>
+    </div>
+    <button type="button" class="btn btn--primary" id="crisisBack">Back</button>
+  </div>
+</dialog>
+
+<dialog class="sheet sheet--small" id="resetDlg" aria-labelledby="resetTitle" aria-describedby="resetText">
+  <div class="sheet__body">
+    <h2 class="sheet__title" id="resetTitle">Delete all my data?</h2>
+    <p id="resetText">This permanently removes your setup answers and every logged session from this browser. It cannot be undone.</p>
+    <button type="button" class="btn btn--ghost" id="resetKeep">Keep my data</button>
+    <button type="button" class="btn btn--danger" id="resetYes">Permanently delete all my data</button>
+  </div>
+</dialog>
+
+<script src="config.js?v=2"></script>
+<script src="routines.js?v=2"></script>
+<script src="engine.js?v=2"></script>
+<script src="art.js?v=2"></script>
+<script src="mandala.js?v=2"></script>
+<script src="audio.js?v=2"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
